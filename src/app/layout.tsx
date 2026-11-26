@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
 
@@ -29,6 +30,8 @@ export default function RootLayout({
       lang="ja"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      {/* GA4 は GTM コンテナ内で設定する */}
+      <GoogleTagManager gtmId="GTM-54474FNZ" />
       <body className="min-h-full flex flex-col">
         {children}
         <Analytics />
